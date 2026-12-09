@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17211d">
+  <title>Dashboard — RuangBaja</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17211d;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --muted: #78817b;
+      --line: #e8e8e1;
+      --accent: #c17a4b;
+      --accent-dark: #a95f35;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .topbar { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--line); background: white; }
+    .brand { color: var(--ink); font-size: 1.15rem; font-weight: 800; letter-spacing: -.05em; text-decoration: none; }
+    .brand em { color: var(--accent); font-style: normal; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: .9rem; }
+    main { width: min(1120px, calc(100% - 40px)); margin: 42px auto 70px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.05em; }
+    h2 { margin: 0; font-size: 1.12rem; }
+    .subheading { margin: 0 0 28px; color: var(--muted); line-height: 1.6; }
+    .panel { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 12px 35px rgba(23, 33, 29, .05); }
+    .login-wrap { display: grid; min-height: calc(100vh - 72px); place-items: start center; padding-top: 10vh; }
+    .login-panel { width: min(100%, 430px); }
+    .login-panel h1 { margin-bottom: 8px; }
+    .field { display: grid; gap: 7px; margin-top: 17px; }
+    label { color: #46534b; font-size: .84rem; font-weight: 700; }
+    input, select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #dfe3dd; border-radius: 6px; background: white; color: var(--ink); }
+    input:focus, select:focus { border-color: var(--accent); outline: 3px solid rgba(193, 122, 75, .13); }
+    .button { min-height: 43px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--ink); color: white; font-weight: 700; }
+    .button:hover { background: #25322c; }
+    .button-accent { background: var(--accent); }
+    .button-accent:hover { background: var(--accent-dark); }
+    .button-plain { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .button-plain:hover { background: var(--paper); }
+    .full-button { width: 100%; margin-top: 22px; }
+    .message { min-height: 1.3em; margin: 12px 0 0; color: #a43e32; font-size: .86rem; }
+    .message.success { color: #28714d; }
+    .dashboard-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .section-wide { grid-column: 1 / -1; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .product-list { display: grid; gap: 12px; }
+    .product-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .7fr) auto; align-items: end; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .product-name { align-self: center; font-weight: 700; }
+    .product-unit { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; font-weight: 400; }
+    .product-price { display: grid; gap: 6px; }
+    .transaction-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .transaction-form .field { margin-top: 0; margin-bottom: 16px; }
+    .transaction-form .field.full { grid-column: 1 / -1; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .summary-card { padding: 16px; border-radius: 8px; background: #f4f6f1; }
+    .summary-card.expense { background: #fbf0e9; }
+    .summary-card span { display: block; margin-bottom: 8px; color: var(--muted); font-size: .8rem; }
+    .summary-card strong { font-size: 1.15rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .84rem; }
+    th, td { padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-size: .75rem; }
+    td.amount { white-space: nowrap; font-weight: 700; }
+    .empty { color: var(--muted); text-align: center; }
+    @media (max-width: 720px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .section-wide { grid-column: auto; }
+      .dashboard-heading { align-items: start; flex-direction: column; }
+      .product-row { grid-template-columns: 1fr auto; }
+      .product-name { grid-column: 1 / -1; }
+      .transaction-form { grid-template-columns: 1fr; }
+      .transaction-form .field.full { grid-column: auto; }
+      .panel { padding: 18px; }
+      .topbar { padding-inline: 20px; }
+    }
+    @media (max-width: 440px) {
+      main { width: calc(100% - 28px); margin-top: 28px; }
+      .summary { grid-template-columns: 1fr; }
+      .topbar-right { align-items: end; flex-direction: column; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">ruang<em>baja</em> <span aria-hidden="true">/</span> dashboard</a>
+    <div class="topbar-right" id="accountBar" hidden>
+      <span id="accountLabel"></span>
+      <button class="button button-plain" id="logoutButton" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="login-wrap" id="loginView" hidden>
+      <form class="panel login-panel" id="loginForm">
+        <h1>Masuk dashboard</h1>
+        <p class="subheading">Gunakan akun admin atau kasir RuangBaja.</p>
+        <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" required></div>
+        <div class="field"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="button full-button" type="submit">Masuk</button>
+        <p class="message" id="loginMessage" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="dashboard-heading">
+        <div><h1>Dashboard RuangBaja</h1><p class="subheading" id="roleDescription"></p></div>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel section-wide" aria-labelledby="priceHeading">
+          <div class="panel-heading"><h2 id="priceHeading">Harga satuan produk</h2></div>
+          <div class="product-list" id="productList"></div>
+          <p class="message" id="priceMessage" aria-live="polite"></p>
+        </section>
+
+        <section class="panel section-wide" id="financePanel" hidden aria-labelledby="financeHeading">
+          <div class="panel-heading"><h2 id="financeHeading">Pencatatan pemasukan & pengeluaran</h2></div>
+          <div class="summary">
+            <div class="summary-card"><span>Total pemasukan</span><strong id="totalIncome">Rp0</strong></div>
+            <div class="summary-card expense"><span>Total pengeluaran</span><strong id="totalExpense">Rp0</strong></div>
+          </div>
+          <form id="transactionForm" class="transaction-form">
+            <div class="field"><label for="transactionType">Jenis transaksi</label><select id="transactionType" name="type"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></div>
+            <div class="field"><label for="transactionCategory">Kategori</label><select id="transactionCategory" name="category"><option>Belanja bahan pokok</option><option>Penjualan</option><option>Operasional</option><option>Lainnya</option></select></div>
+            <div class="field"><label for="transactionAmount">Nominal (Rp)</label><input id="transactionAmount" name="amount" type="number" min="1" max="1000000000000" step="1" required></div>
+            <div class="field"><label for="transactionDate">Tanggal</label><input id="transactionDate" name="date" type="date" required></div>
+            <div class="field full"><label for="transactionDescription">Keterangan</label><input id="transactionDescription" name="description" maxlength="160" placeholder="Contoh: Pembelian aluminium dan kaca" required></div>
+            <div class="field full"><button class="button button-accent" type="submit">Simpan transaksi</button></div>
+          </form>
+          <p class="message" id="transactionMessage" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Jenis / kategori</th><th>Keterangan</th><th>Nominal</th><th>Dicatat oleh</th></tr></thead>
+              <tbody id="transactionRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const rupiah = new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    });
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const financePanel = document.getElementById("financePanel");
+    const loginMessage = document.getElementById("loginMessage");
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...options.headers }
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Permintaan tidak berhasil.");
+      }
+      return data;
+    }
+
+    function showMessage(element, text, isSuccess = false) {
+      element.textContent = text;
+      element.classList.toggle("success", isSuccess);
+    }
+
+    function addProductRow(product) {
+      const row = document.createElement("form");
+      row.className = "product-row";
+      row.dataset.product = product.id;
+
+      const name = document.createElement("div");
+      name.className = "product-name";
+      name.textContent = product.name;
+      const unit = document.createElement("span");
+      unit.className = "product-unit";
+      unit.textContent = `Harga per ${product.unit}`;
+      name.append(unit);
+
+      const label = document.createElement("label");
+      label.className = "product-price";
+      label.textContent = "Harga baru (Rp)";
+      const input = document.createElement("input");
+      input.type = "number";
+      input.name = "price_per_m2";
+      input.min = "1";
+      input.max = "1000000000";
+      input.step = "1";
+      input.value = product.price_per_m2;
+      input.required = true;
+      label.append(input);
+
+      const button = document.createElement("button");
+      button.className = "button button-plain";
+      button.type = "submit";
+      button.textContent = "Simpan";
+      row.append(name, label, button);
+      row.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const status = document.getElementById("priceMessage");
+        button.disabled = true;
+        try {
+          await request(`/api/admin/products/${encodeURIComponent(product.id)}`, {
+            method: "PUT",
+            body: JSON.stringify({ price_per_m2: Number(input.value) })
+          });
+          showMessage(status, `Harga ${product.name} berhasil diperbarui.`, true);
+        } catch (error) {
+          showMessage(status, error.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+      document.getElementById("productList").append(row);
+    }
+
+    async function loadProducts() {
+      const data = await request("/api/products");
+      document.getElementById("productList").replaceChildren();
+      data.products.forEach(addProductRow);
+    }
+
+    function addTransactionRow(transaction) {
+      const row = document.createElement("tr");
+      const date = document.createElement("td");
+      date.textContent = transaction.date;
+      const kind = document.createElement("td");
+      kind.textContent = `${transaction.type === "income" ? "Pemasukan" : "Pengeluaran"} · ${transaction.category}`;
+      const description = document.createElement("td");
+      description.textContent = transaction.description;
+      const amount = document.createElement("td");
+      amount.className = "amount";
+      amount.textContent = rupiah.format(transaction.amount);
+      const user = document.createElement("td");
+      user.textContent = transaction.created_by;
+      row.append(date, kind, description, amount, user);
+      document.getElementById("transactionRows").append(row);
+    }
+
+    async function loadTransactions() {
+      const data = await request("/api/admin/transactions");
+      document.getElementById("totalIncome").textContent = rupiah.format(data.summary.income);
+      document.getElementById("totalExpense").textContent = rupiah.format(data.summary.expense);
+      const rows = document.getElementById("transactionRows");
+      rows.replaceChildren();
+      if (!data.transactions.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.className = "empty";
+        cell.textContent = "Belum ada transaksi.";
+        row.append(cell);
+        rows.append(row);
+        return;
+      }
+      data.transactions.forEach(addTransactionRow);
+    }
+
+    async function enterDashboard(user) {
+      await loadProducts();
+      if (user.role === "admin") {
+        document.getElementById("transactionDate").value = new Date().toISOString().slice(0, 10);
+        await loadTransactions();
+      }
+      loginView.hidden = true;
+      dashboardView.hidden = false;
+      document.getElementById("accountBar").hidden = false;
+      document.getElementById("accountLabel").textContent = `${user.username} · ${user.role === "admin" ? "Admin" : "Kasir"}`;
+      document.getElementById("roleDescription").textContent = user.role === "admin"
+        ? "Anda dapat mengubah harga dan mengelola transaksi keuangan."
+        : "Anda dapat melihat serta mengubah harga satuan produk.";
+      financePanel.hidden = user.role !== "admin";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showMessage(loginMessage, "");
+      const form = event.currentTarget;
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      try {
+        const data = await request("/api/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username: form.elements.username.value,
+            password: form.elements.password.value
+          })
+        });
+        await enterDashboard(data.user);
+      } catch (error) {
+        showMessage(loginMessage, error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById("transactionForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.getElementById("transactionMessage");
+      const button = form.querySelector("button[type=submit]");
+      showMessage(message, "");
+      button.disabled = true;
+      try {
+        await request("/api/admin/transactions", {
+          method: "POST",
+          body: JSON.stringify({
+            type: form.elements.type.value,
+            category: form.elements.category.value,
+            amount: Number(form.elements.amount.value),
+            date: form.elements.date.value,
+            description: form.elements.description.value
+          })
+        });
+        form.elements.amount.value = "";
+        form.elements.description.value = "";
+        showMessage(message, "Transaksi berhasil disimpan.", true);
+        await loadTransactions();
+      } catch (error) {
+        showMessage(message, error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        await request("/api/logout", { method: "DELETE" });
+        window.location.reload();
+      } catch (error) {
+        window.alert(error.message);
+      }
+    });
+
+    (async () => {
+      try {
+        const { user } = await request("/api/session");
+        if (user) {
+          await enterDashboard(user);
+        } else {
+          loginView.hidden = false;
+        }
+      } catch (error) {
+        loginView.hidden = false;
+        showMessage(loginMessage, error.message);
+      }
+    })();
+  </script>
+</body>
+</html>

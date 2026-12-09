@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17211d">
+  <meta name="description" content="Solusi produk besi, aluminium, dan kaca untuk rumah serta bisnis. Hitung estimasi harga dengan mudah.">
+  <title>RuangBaja — Besi, Aluminium & Kaca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17211d;
+      --ink-soft: #25322c;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --muted: #78817b;
+      --line: #e8e8e1;
+      --accent: #c17a4b;
+      --accent-dark: #a95f35;
+      --sage: #dce5da;
+      --font-body: "DM Sans", sans-serif;
+      --font-heading: "Manrope", sans-serif;
+      --shadow: 0 18px 55px rgba(23, 33, 29, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-body); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--accent-dark); font-size: .73rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .section-heading { max-width: 650px; margin: 12px 0 16px; font: 700 clamp(2rem, 4vw, 3.2rem)/1.13 var(--font-heading); letter-spacing: -.055em; }
+    .section-copy { max-width: 560px; margin: 0; color: var(--muted); line-height: 1.8; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 0; border-radius: 7px; background: var(--accent); color: var(--white); font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+    .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .button-dark { background: var(--ink); }
+    .button-dark:hover { background: var(--ink-soft); }
+
+    .header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgba(23, 33, 29, .07); background: rgba(247, 246, 242, .94); backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 1.15rem var(--font-heading); letter-spacing: -.06em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; background: var(--ink); color: white; font: 800 1rem var(--font-heading); letter-spacing: 0; }
+    .brand span:last-child em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #59635d; font-size: .88rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .nav-cta { min-height: 42px; padding-inline: 16px; font-size: .85rem; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+
+    .hero { overflow: hidden; position: relative; padding: 66px 0 74px; background: var(--ink); color: white; }
+    .hero:after { position: absolute; top: -260px; right: -110px; width: 650px; height: 650px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; content: ""; box-shadow: 0 0 0 75px rgba(255,255,255,.025), 0 0 0 150px rgba(255,255,255,.02); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .87fr; align-items: center; gap: 70px; }
+    .hero .eyebrow { color: #d79b73; }
+    .hero h1 { max-width: 650px; margin: 17px 0 20px; font: 700 clamp(2.8rem, 6vw, 5rem)/1.04 var(--font-heading); letter-spacing: -.065em; }
+    .hero h1 span { color: #daa47f; }
+    .hero-copy { max-width: 495px; margin: 0; color: #bac2bc; font-size: 1.02rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+    .button-outline { border: 1px solid rgba(255,255,255,.28); background: transparent; color: white; }
+    .button-outline:hover { background: rgba(255,255,255,.1); }
+    .hero-note { display: flex; gap: 22px; margin-top: 34px; color: #d3d9d4; font-size: .81rem; }
+    .hero-note span:before { margin-right: 8px; color: #d79b73; content: "✓"; font-weight: 800; }
+    .hero-visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .hero-frame { position: relative; width: min(100%, 410px); height: 355px; border: 9px solid #68756c; background: linear-gradient(140deg, rgba(196,212,198,.65), rgba(71,97,82,.35) 45%, rgba(201,211,194,.75)); box-shadow: 22px 23px 0 rgba(0,0,0,.2); }
+    .hero-frame:before, .hero-frame:after { position: absolute; background: #68756c; content: ""; }
+    .hero-frame:before { top: 0; bottom: 0; left: 49%; width: 8px; }
+    .hero-frame:after { top: 52%; right: 0; left: 0; height: 8px; }
+    .frame-glow { position: absolute; inset: 0; background: linear-gradient(125deg, transparent 38%, rgba(255,255,255,.24) 39%, transparent 42%); }
+    .visual-tag { position: absolute; right: -18px; bottom: 25px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 7px; background: rgba(23,33,29,.82); color: white; font-size: .82rem; backdrop-filter: blur(8px); }
+    .visual-tag strong { display: block; margin-bottom: 4px; font-size: .96rem; }
+
+    .trust-strip { background: white; }
+    .trust-inner { display: grid; grid-template-columns: repeat(4, 1fr); padding: 26px 0; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; border-right: 1px solid var(--line); color: #536057; font-size: .84rem; font-weight: 600; }
+    .trust-item:last-child { border: 0; }
+    .trust-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #f2eee8; color: var(--accent-dark); font-weight: 800; }
+
+    .products { padding: 96px 0 100px; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+    .section-top .section-copy { max-width: 395px; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: white; transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-art { position: relative; height: 180px; display: grid; place-items: center; overflow: hidden; background: #e9eee8; }
+    .product-art:before { position: absolute; top: 24px; left: 50%; width: 185px; height: 130px; border: 6px solid #485b50; transform: translateX(-50%); content: ""; }
+    .product-art:after { position: absolute; top: 24px; left: 50%; width: 5px; height: 130px; background: #485b50; content: ""; box-shadow: -45px 64px 0 -1px #485b50; }
+    .product-art.door { background: #f0e9df; }
+    .product-art.door:before { width: 120px; height: 143px; top: 20px; border-color: #725d4b; }
+    .product-art.door:after { top: 20px; left: calc(50% + 15px); width: 3px; height: 143px; background: #725d4b; box-shadow: none; }
+    .product-art.iron { background: #e8e9e5; }
+    .product-art.iron:before { border-color: #414844; background: repeating-linear-gradient(90deg, transparent 0 22px, #414844 23px 27px); }
+    .product-art.iron:after { top: 24px; height: 130px; background: #414844; box-shadow: none; }
+    .product-art.partition { background: #e7eceb; }
+    .product-art.partition:before { width: 220px; border-color: #53696a; }
+    .product-art.partition:after { top: 24px; left: 50%; width: 5px; height: 130px; background: #53696a; box-shadow: -55px 0 #53696a, 55px 0 #53696a; }
+    .product-art.shelf { background: #f0e9df; }
+    .product-art.shelf:before { width: 190px; height: 118px; top: 30px; border-color: #76614d; }
+    .product-art.shelf:after { top: 88px; left: 50%; width: 190px; height: 4px; background: #76614d; box-shadow: none; }
+    .product-art.grille { background: #e8e9e5; }
+    .product-art.grille:before { border-color: #414844; }
+    .product-art.grille:after { top: 24px; left: 50%; width: 4px; height: 130px; background: #414844; box-shadow: -36px 0 #414844, 36px 0 #414844, -72px 0 #414844, 72px 0 #414844; }
+    .product-body { padding: 19px 20px 21px; }
+    .product-body h3 { margin: 0 0 8px; font: 700 1.04rem var(--font-heading); letter-spacing: -.025em; }
+    .product-body p { min-height: 42px; margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+    .product-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .product-meta strong { color: var(--ink); font-size: .82rem; }
+    .product-select { width: 100%; margin-top: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .product-select:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+    .calculator { padding: 94px 0; background: #e9ede7; }
+    .calculator-grid { display: grid; grid-template-columns: .82fr 1.18fr; align-items: start; gap: 70px; }
+    .calc-form { padding: 30px; border: 1px solid #e6e8e1; border-radius: 12px; background: white; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #46534b; font-size: .81rem; font-weight: 700; }
+    .input-wrap { position: relative; }
+    .field input, .field select { width: 100%; height: 48px; padding: 0 13px; border: 1px solid #dfe3dd; border-radius: 6px; outline: 0; background: white; color: var(--ink); }
+    .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(193,122,75,.12); }
+    .input-wrap input { padding-right: 52px; }
+    .input-unit { position: absolute; top: 50%; right: 13px; color: #8a928d; font-size: .78rem; transform: translateY(-50%); pointer-events: none; }
+    .calc-submit { width: 100%; margin-top: 20px; }
+    .result { margin-top: 18px; padding: 19px; border-radius: 8px; background: var(--ink); color: white; }
+    .result-label { color: #bdc5bf; font-size: .76rem; }
+    .result-total { margin: 6px 0 13px; color: #e4ad85; font: 800 clamp(1.7rem, 4vw, 2.2rem) var(--font-heading); letter-spacing: -.05em; }
+    .result-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.16); color: #c8d0ca; font-size: .77rem; }
+    .result-order { width: 100%; margin-top: 15px; }
+    .result-error { margin: 14px 0 0; color: #a43e32; font-size: .84rem; }
+    .variant-note { margin: 13px 0 0; color: #747d76; font-size: .74rem; line-height: 1.6; }
+    [hidden] { display: none !important; }
+    .estimate-note { margin: 13px 0 0; color: #747d76; font-size: .74rem; line-height: 1.6; }
+    .calc-content { padding-top: 25px; }
+    .calc-content .section-heading { margin-bottom: 17px; }
+    .calc-points { display: grid; gap: 16px; margin-top: 29px; }
+    .calc-point { display: flex; align-items: start; gap: 12px; }
+    .point-check { display: grid; flex: 0 0 27px; height: 27px; place-items: center; border-radius: 50%; background: white; color: var(--accent-dark); font-size: .8rem; font-weight: 800; }
+    .calc-point p { margin: 1px 0 0; color: #66716a; font-size: .88rem; line-height: 1.55; }
+    .calc-point strong { display: block; margin-bottom: 3px; color: var(--ink); }
+
+    .about { padding: 100px 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 75px; }
+    .about-visual { position: relative; min-height: 390px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(145deg, #d8dfd6, #aebdb1); }
+    .about-shape { position: relative; width: 67%; height: 280px; border: 9px solid #4d5e52; background: linear-gradient(135deg, rgba(255,255,255,.48), rgba(102,131,112,.25)); }
+    .about-shape:before { position: absolute; top: 0; bottom: 0; left: 50%; width: 7px; background: #4d5e52; content: ""; }
+    .about-badge { position: absolute; right: -14px; bottom: 25px; padding: 18px 21px; border-radius: 8px; background: white; box-shadow: var(--shadow); }
+    .about-badge strong { display: block; font: 800 1.55rem var(--font-heading); }
+    .about-badge span { color: var(--muted); font-size: .75rem; }
+    .about-stats { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px; }
+    .stat strong { display: block; font: 800 1.55rem var(--font-heading); }
+    .stat span { color: var(--muted); font-size: .77rem; }
+
+    .contact { padding: 75px 0; background: var(--ink); color: white; }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+    .contact .eyebrow { color: #d79b73; }
+    .contact h2 { max-width: 650px; margin: 10px 0; font: 700 clamp(1.9rem, 4vw, 2.8rem)/1.15 var(--font-heading); letter-spacing: -.05em; }
+    .contact p { margin: 0; color: #bac2bc; line-height: 1.7; }
+    .contact .button { flex: 0 0 auto; }
+    .footer { padding: 24px 0; background: #111a16; color: #9da69f; font-size: .77rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer .brand { color: white; font-size: .95rem; }
+
+    @media (max-width: 850px) {
+      .hero-grid { gap: 30px; }
+      .hero-visual { min-height: 330px; }
+      .hero-frame { height: 290px; }
+      .calculator-grid, .about-grid { gap: 38px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 34px, 520px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 5px; }
+      .nav-links .nav-cta { margin-top: 8px; }
+      .hero { padding: 55px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero h1 { font-size: clamp(2.75rem, 12vw, 4rem); }
+      .hero-visual { min-height: 285px; }
+      .hero-frame { width: 78%; height: 258px; }
+      .visual-tag { right: 0; bottom: 4px; }
+      .hero-note { gap: 12px; flex-wrap: wrap; }
+      .trust-inner { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .products, .about { padding: 70px 0; }
+      .section-top { align-items: start; flex-direction: column; margin-bottom: 25px; }
+      .product-grid { gap: 12px; }
+      .product-art { height: 140px; }
+      .product-art:before { top: 21px; width: 145px; height: 100px; }
+      .product-art:after { top: 21px; height: 100px; }
+      .product-art.door:before { top: 16px; height: 112px; }
+      .product-art.door:after { top: 16px; height: 112px; }
+      .product-art.shelf:before { top: 24px; height: 90px; }
+      .product-art.shelf:after { top: 68px; width: 145px; }
+      .product-body { padding: 14px 13px 15px; }
+      .product-body h3 { font-size: .91rem; }
+      .product-body p { min-height: 60px; font-size: .78rem; }
+      .product-meta { align-items: start; flex-direction: column; gap: 5px; font-size: .7rem; }
+      .calculator { padding: 70px 0; }
+      .calculator-grid, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .calc-content { padding-top: 0; }
+      .calc-form { padding: 21px 17px; }
+      .about-visual { min-height: 300px; order: 2; }
+      .about-grid > div:first-child { order: 1; }
+      .contact-inner { align-items: start; flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 370px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-body p { min-height: 0; }
+      .product-meta { align-items: center; flex-direction: row; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="RuangBaja, ke beranda"><span class="brand-mark">R</span><span>ruang<em>baja</em></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#kalkulator">Hitung Harga</a>
+        <a href="#kalkulator">Pesan Produk</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="/dashboard.html">Dashboard</a>
+        <a class="button nav-cta" href="#kontak">Konsultasi</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-grid container">
+        <div>
+          <div class="eyebrow">Besi · Aluminium · Kaca</div>
+          <h1>Ruang lebih baik, dimulai dari <span>detail yang kuat.</span></h1>
+          <p class="hero-copy">Solusi pintu, jendela, partisi, dan produk besi yang dirancang rapi, dibuat presisi, dan siap mempercantik ruang Anda.</p>
+          <div class="hero-actions">
+            <a class="button" href="#kalkulator">Hitung estimasi harga <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#produk">Lihat produk</a>
+          </div>
+          <div class="hero-note"><span>Ukuran sesuai kebutuhan</span><span>Pengerjaan rapi</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Ilustrasi jendela aluminium">
+          <div class="hero-frame"><div class="frame-glow"></div></div>
+          <div class="visual-tag"><strong>Dibuat untuk ruang Anda</strong>Detail yang pas, hasil lebih nyaman.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Keunggulan layanan">
+      <div class="trust-inner container">
+        <div class="trust-item"><span class="trust-icon">✓</span>Material pilihan</div>
+        <div class="trust-item"><span class="trust-icon">⌖</span>Ukuran custom</div>
+        <div class="trust-item"><span class="trust-icon">◇</span>Finishing rapi</div>
+        <div class="trust-item"><span class="trust-icon">↗</span>Harga transparan</div>
+      </div>
+    </section>
+
+    <section class="products" id="produk">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">Pilihan produk</div>
+            <h2 class="section-heading">Dirancang untuk fungsi. Dibuat untuk bertahan.</h2>
+          </div>
+          <p class="section-copy">Dari kebutuhan hunian sampai ruang usaha, temukan produk yang sesuai dengan gaya dan kebutuhan Anda.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card"><div class="product-art" aria-hidden="true"></div><div class="product-body"><h3>Jendela Aluminium</h3><p>Rangka ringan, tampilan modern, dan pilihan kaca untuk pencahayaan alami.</p><div class="product-meta"><span>Aluminium + kaca</span><strong data-product-price="jendela">Mulai Rp850.000/m²</strong></div><button class="product-select" type="button" data-product="jendela">Pilih & hitung ukuran →</button></div></article>
+          <article class="product-card"><div class="product-art door" aria-hidden="true"></div><div class="product-body"><h3>Pintu Aluminium & Kaca</h3><p>Pintu kokoh dan elegan untuk akses rumah maupun ruang komersial.</p><div class="product-meta"><span>Aluminium + kaca</span><strong data-product-price="pintu">Mulai Rp1.250.000/m²</strong></div><button class="product-select" type="button" data-product="pintu">Pilih & hitung ukuran →</button></div></article>
+          <article class="product-card"><div class="product-art iron" aria-hidden="true"></div><div class="product-body"><h3>Pagar Besi</h3><p>Perlindungan ekstra dengan model dan ukuran yang menyesuaikan properti.</p><div class="product-meta"><span>Besi</span><strong data-product-price="pagar">Mulai Rp1.100.000/m²</strong></div><button class="product-select" type="button" data-product="pagar">Pilih & hitung ukuran →</button></div></article>
+          <article class="product-card"><div class="product-art partition" aria-hidden="true"></div><div class="product-body"><h3>Partisi Aluminium</h3><p>Pembatas ruang fungsional yang menjaga kesan lega dan terang.</p><div class="product-meta"><span>Aluminium + kaca</span><strong data-product-price="partisi">Mulai Rp1.100.000/m²</strong></div><button class="product-select" type="button" data-product="partisi">Pilih & hitung ukuran →</button></div></article>
+          <article class="product-card"><div class="product-art shelf" aria-hidden="true"></div><div class="product-body"><h3>Etalase Kaca</h3><p>Solusi display yang bersih dan menarik untuk toko atau ruang usaha.</p><div class="product-meta"><span>Aluminium + kaca</span><strong data-product-price="etalase">Mulai Rp1.300.000/m²</strong></div><button class="product-select" type="button" data-product="etalase">Pilih & hitung ukuran →</button></div></article>
+          <article class="product-card"><div class="product-art grille" aria-hidden="true"></div><div class="product-body"><h3>Teralis Besi</h3><p>Keamanan jendela dengan desain minimalis dan pengerjaan presisi.</p><div class="product-meta"><span>Besi</span><strong data-product-price="teralis">Mulai Rp750.000/m²</strong></div><button class="product-select" type="button" data-product="teralis">Pilih & hitung ukuran →</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator" id="kalkulator">
+      <div class="calculator-grid container">
+        <div class="calc-content">
+          <div class="eyebrow">Kalkulator harga</div>
+          <h2 class="section-heading">Punya ukuran? Yuk, hitung dulu.</h2>
+          <p class="section-copy">Masukkan jenis produk dan ukuran bidang untuk melihat estimasi biaya dengan cepat. Tidak perlu menunggu untuk mulai merencanakan.</p>
+          <div class="calc-points">
+            <div class="calc-point"><span class="point-check">✓</span><p><strong>Hitungan langsung</strong>Estimasi diperbarui berdasarkan ukuran dan jumlah yang Anda masukkan.</p></div>
+            <div class="calc-point"><span class="point-check">✓</span><p><strong>Harga per meter persegi</strong>Perhitungan luas menggunakan ukuran lebar × tinggi dalam milimeter.</p></div>
+            <div class="calc-point"><span class="point-check">✓</span><p><strong>Konsultasi sebelum pesan</strong>Hubungi kami untuk penyesuaian material dan penawaran final.</p></div>
+          </div>
+        </div>
+        <form class="calc-form" id="calcForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="product">Pilih produk</label>
+              <select id="product" name="product" required>
+                <option value="jendela">Jendela aluminium + kaca</option>
+                <option value="pintu">Pintu aluminium + kaca</option>
+                <option value="partisi">Partisi aluminium + kaca</option>
+                <option value="etalase">Etalase aluminium + kaca</option>
+                <option value="pagar">Pagar besi</option>
+                <option value="teralis">Teralis besi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="width">Lebar</label>
+              <div class="input-wrap"><input id="width" name="width" type="number" min="100" max="20000" step="1" value="1200" required><span class="input-unit">mm</span></div>
+            </div>
+            <div class="field">
+              <label for="height">Tinggi</label>
+              <div class="input-wrap"><input id="height" name="height" type="number" min="100" max="20000" step="1" value="1500" required><span class="input-unit">mm</span></div>
+            </div>
+            <div class="field full">
+              <label for="quantity">Jumlah unit</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="100" step="1" value="1" required>
+            </div>
+            <div class="field full" id="glassField">
+              <label for="glassType">Variasi kaca</label>
+              <select id="glassType" name="glass_type">
+                <option value="Kaca bening">Kaca bening</option>
+                <option value="Kaca es">Kaca es</option>
+                <option value="Kaca tempered">Kaca tempered</option>
+              </select>
+            </div>
+            <div class="field full" id="frameField">
+              <label for="frameColor">Warna rangka aluminium</label>
+              <select id="frameColor" name="frame_color">
+                <option value="Hitam">Hitam</option>
+                <option value="Putih">Putih</option>
+                <option value="Cokelat">Cokelat</option>
+                <option value="Custom (konsultasi)">Custom (konsultasi)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="customerName">Nama pemesan</label>
+              <input id="customerName" name="customer_name" type="text" maxlength="80" autocomplete="name" placeholder="Nama Anda">
+            </div>
+            <div class="field">
+              <label for="projectLocation">Lokasi proyek</label>
+              <input id="projectLocation" name="project_location" type="text" maxlength="120" autocomplete="address-level2" placeholder="Kota / kecamatan">
+            </div>
+          </div>
+          <button class="button button-dark calc-submit" type="submit" id="calcButton">Hitung estimasi <span aria-hidden="true">→</span></button>
+          <div id="calcOutput" aria-live="polite"></div>
+          <p class="estimate-note">Estimasi dihitung dari luas × harga dasar per m². Variasi kaca, warna, spesifikasi material, dan pemasangan dapat memengaruhi harga final; rincian pilihan Anda akan ikut terkirim saat konsultasi WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="about" id="tentang">
+      <div class="about-grid container">
+        <div class="about-visual" aria-label="Ilustrasi rangka jendela"><div class="about-shape"></div><div class="about-badge"><strong>Rapi & presisi</strong><span>Detail untuk ruang yang berarti</span></div></div>
+        <div>
+          <div class="eyebrow">Tentang RuangBaja</div>
+          <h2 class="section-heading">Kami percaya setiap ruang punya ceritanya sendiri.</h2>
+          <p class="section-copy">RuangBaja membantu Anda mewujudkan kebutuhan besi, aluminium, dan kaca dengan solusi yang fungsional dan enak dipandang. Kami mengutamakan komunikasi yang jelas, ukuran yang sesuai, serta pengerjaan yang teliti.</p>
+          <div class="about-stats"><div class="stat"><strong>Custom</strong><span>Menyesuaikan ruang</span></div><div class="stat"><strong>Terukur</strong><span>Estimasi terbuka</span></div><div class="stat"><strong>Terarah</strong><span>Konsultasi kebutuhan</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontak">
+      <div class="contact-inner container">
+        <div><div class="eyebrow">Mari mulai proyek Anda</div><h2>Butuh ukuran khusus atau ingin tanya-tanya dulu?</h2><p>Ceritakan kebutuhan Anda. Kami siap membantu membahas pilihan produk dan estimasi yang sesuai.</p></div>
+        <a class="button" id="contactLink" href="https://wa.me/?text=Halo%20RuangBaja%2C%20saya%20ingin%20konsultasi%20produk%20besi%2C%20aluminium%2C%20dan%20kaca." target="_blank" rel="noopener noreferrer">Hubungi via WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-inner container"><a class="brand" href="#beranda"><span class="brand-mark">R</span><span>ruang<em>baja</em></span></a><span>© <span id="year"></span> RuangBaja. Besi, aluminium & kaca untuk ruang Anda.</span></div></footer>
+
+  <script>
+    const form = document.getElementById("calcForm");
+    const output = document.getElementById("calcOutput");
+    const calcButton = document.getElementById("calcButton");
+    const productSelect = form.elements.product;
+    const glassField = document.getElementById("glassField");
+    const frameField = document.getElementById("frameField");
+    const whatsappPhone = "";
+    const rupiah = new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    });
+
+    function whatsappUrl(message) {
+      const baseUrl = whatsappPhone
+        ? `https://wa.me/${whatsappPhone.replace(/\D/g, "")}`
+        : "https://wa.me/";
+      return `${baseUrl}?text=${encodeURIComponent(message)}`;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    fetch("/api/products")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Harga katalog tidak dapat dimuat.");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        data.products.forEach((product) => {
+          const price = document.querySelector(`[data-product-price="${product.id}"]`);
+          if (price) {
+            price.textContent = `Mulai ${rupiah.format(product.price_per_m2)}/${product.unit}`;
+          }
+        });
+      })
+      .catch((error) => {
+        document.querySelectorAll("[data-product-price]").forEach((price) => {
+          price.textContent = "Harga belum tersedia";
+        });
+        console.error(error);
+      });
+
+    document.getElementById("menuToggle").addEventListener("click", (event) => {
+      const links = document.getElementById("navLinks");
+      const isOpen = links.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll("#navLinks a").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+        document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+      });
+    });
+
+    function updateProductOptions() {
+      const isAluminium = ["jendela", "pintu", "partisi", "etalase"].includes(productSelect.value);
+      glassField.hidden = !isAluminium;
+      frameField.hidden = !isAluminium;
+      form.elements.glass_type.disabled = !isAluminium;
+      form.elements.frame_color.disabled = !isAluminium;
+    }
+
+    productSelect.addEventListener("change", updateProductOptions);
+    updateProductOptions();
+
+    document.querySelectorAll(".product-select").forEach((button) => {
+      button.addEventListener("click", () => {
+        productSelect.value = button.dataset.product;
+        updateProductOptions();
+        document.getElementById("kalkulator").scrollIntoView({ behavior: "smooth" });
+        productSelect.focus({ preventScroll: true });
+      });
+    });
+
+    function handleFormChange(event) {
+      if (["customer_name", "project_location"].includes(event.target.name)) {
+        output.querySelector(".result-error")?.remove();
+        return;
+      }
+      output.replaceChildren();
+    }
+
+    form.addEventListener("input", handleFormChange);
+    form.addEventListener("change", handleFormChange);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      output.replaceChildren();
+      calcButton.disabled = true;
+      calcButton.textContent = "Menghitung...";
+
+      try {
+        const response = await fetch("/api/calculate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product: form.elements.product.value,
+            width_mm: form.elements.width.value,
+            height_mm: form.elements.height.value,
+            quantity: form.elements.quantity.value,
+            glass_type: form.elements.glass_type.disabled ? "" : form.elements.glass_type.value,
+            frame_color: form.elements.frame_color.disabled ? "" : form.elements.frame_color.value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Perhitungan belum berhasil. Silakan coba lagi.");
+        }
+
+        const result = document.createElement("div");
+        result.className = "result";
+        const label = document.createElement("div");
+        label.className = "result-label";
+        label.textContent = `Estimasi untuk ${data.product}`;
+        const total = document.createElement("div");
+        total.className = "result-total";
+        total.textContent = rupiah.format(data.total);
+        const details = document.createElement("div");
+        details.className = "result-details";
+        const area = document.createElement("span");
+        area.textContent = `${data.area_per_item} m² × ${data.quantity} unit`;
+        const price = document.createElement("span");
+        price.textContent = `${rupiah.format(data.price_per_m2)}/m²`;
+        details.append(area, price);
+        if (data.glass_type) {
+          const variants = document.createElement("span");
+          variants.textContent = `${data.glass_type} · Rangka ${data.frame_color}`;
+          details.append(variants);
+        }
+        result.append(label, total, details);
+
+        const orderLink = document.createElement("a");
+        orderLink.className = "button result-order";
+        orderLink.href = "https://wa.me/";
+        orderLink.target = "_blank";
+        orderLink.rel = "noopener noreferrer";
+        orderLink.textContent = "Kirim permintaan via WhatsApp ↗";
+        orderLink.addEventListener("click", (clickEvent) => {
+          const customerName = form.elements.customer_name.value.trim();
+          const projectLocation = form.elements.project_location.value.trim();
+          if (!customerName || !projectLocation) {
+            clickEvent.preventDefault();
+            const error = document.createElement("p");
+            error.className = "result-error";
+            error.setAttribute("role", "alert");
+            error.textContent = "Isi nama pemesan dan lokasi proyek sebelum mengirim permintaan.";
+            result.querySelector(".result-error")?.remove();
+            result.append(error);
+            form.elements[!customerName ? "customer_name" : "project_location"].focus();
+            return;
+          }
+
+          const variantText = data.glass_type
+            ? ` Variasi: ${data.glass_type}, warna rangka ${data.frame_color}.`
+            : "";
+          const message = `Halo RuangBaja, saya ${customerName} ingin memesan ${data.product}. Ukuran ${form.elements.width.value} x ${form.elements.height.value} mm, jumlah ${data.quantity} unit.${variantText} Lokasi proyek: ${projectLocation}. Estimasi di website: ${rupiah.format(data.total)}. Mohon informasi harga final dan jadwal pengerjaan.`;
+          orderLink.href = whatsappUrl(message);
+        });
+        result.append(orderLink);
+        output.append(result);
+
+        const message = `Halo RuangBaja, saya ingin konsultasi ${data.product}. Ukuran ${form.elements.width.value} x ${form.elements.height.value} mm, jumlah ${data.quantity} unit.`;
+        document.getElementById("contactLink").href = whatsappUrl(message);
+      } catch (error) {
+        const message = document.createElement("p");
+        message.className = "result-error";
+        message.setAttribute("role", "alert");
+        message.textContent = error.message || "Tidak dapat menghubungi kalkulator. Periksa koneksi dan coba lagi.";
+        output.append(message);
+      } finally {
+        calcButton.disabled = false;
+        calcButton.innerHTML = 'Hitung estimasi <span aria-hidden="true">→</span>';
+      }
+    });
+  </script>
+</body>
+</html>
